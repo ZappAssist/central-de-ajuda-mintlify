@@ -24,20 +24,6 @@
         ]
       },
       {
-        "group": "CONTRATO/TERMOS DE USO",
-        "pages": [
-          "untitled-page",
-          "untitled-page-2",
-          "politica-de-privacidade"
-        ]
-      },
-      {
-        "group": "Atualizações",
-        "pages": [
-          "changelog-e-atualizacoes"
-        ]
-      },
-      {
         "group": "Canais Disponíveis",
         "pages": [
           "canais-disponiveis",
@@ -84,6 +70,20 @@
               "untitled-page-3"
             ]
           }
+        ]
+      },
+      {
+        "group": "Atualizações",
+        "pages": [
+          "changelog-e-atualizacoes"
+        ]
+      },
+      {
+        "group": "CONTRATO/TERMOS DE USO",
+        "pages": [
+          "untitled-page",
+          "untitled-page-2",
+          "politica-de-privacidade"
         ]
       }
     ],
