@@ -138,5 +138,10 @@
       "linkedin": "https://linkedin.com/company/mintlify"
     }
   },
-  "description": "Base de conhecimento"
+  "description": "Base de conhecimento",
+  "seo": {
+    "organization": {
+      "url": "https://docs.zappassist.com.br"
+    }
+  }
 }
