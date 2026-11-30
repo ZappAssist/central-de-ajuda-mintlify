@@ -13,6 +13,7 @@
   },
   "navigation": {
     "pages": [
+      "teste",
       {
         "group": "INICIO",
         "pages": [
