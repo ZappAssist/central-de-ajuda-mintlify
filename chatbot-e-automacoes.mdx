@@ -1,0 +1,309 @@
+---
+title: "Chatbot e Automações"
+description: "Crie fluxos de conversa que atendem, qualificam e encaminham clientes automaticamente, e configure as automações de entrada e de mensagens."
+---
+
+O **Chatbot** da ZappAssist atende o cliente com **fluxos de conversa** prontos: ele cumprimenta, mostra **opções em menu**, faz **perguntas**, coleta informações e **encaminha para a fila certa** quando precisa de uma pessoa. Junto com as **automações**, ele cuida da recepção dos atendimentos para a sua equipe entrar só onde realmente importa.
+
+---
+
+<Note>
+  🎥 Logo mais, um vídeo explicativo sobre a criação de fluxos no ChatBot estará disponível aqui.
+</Note>
+
+## 💰 Planos e disponibilidade
+
+O chatbot está incluído em **todos os planos** da ZappAssist. A diferença está no nível de recursos disponível em cada plano.
+
+- **Todos os planos:** chatbot incluído para automatizar a recepção do atendimento.
+- **Base Personalizável:** chatbot **básico**, ideal para menus simples de recepção e encaminhamento.
+- **Demais planos:** recursos mais avançados de fluxo e automação, conforme o plano contratado.
+
+<Info>
+  Se algum bloco ou automação não aparecer para você, confira primeiro o nível de chatbot do seu plano e se o seu usuário tem permissão para a área de **Automação e Integrações**.
+</Info>
+
+---
+
+## 🧭 Antes de começar
+
+Antes de montar o primeiro fluxo, deixe a base pronta. Um chatbot bem feito depende de filas e horários organizados.
+
+1. **Canal conectado:** confirme que o canal de atendimento, como o WhatsApp, está conectado e recebendo mensagens.
+2. **Filas criadas:** crie as filas de atendimento para onde o chatbot vai encaminhar cada assunto.
+3. **Horários definidos:** saiba em quais dias e horários a equipe atende, para configurar mensagens de ausência.
+4. **Roteiro no papel:** escreva as opções do menu e as respostas mais comuns antes de montar o fluxo.
+5. **Teste:** ao terminar, teste o fluxo inteiro como se fosse um cliente.
+
+### Entenda as peças do chatbot
+
+- **Fluxo:** é o roteiro completo da conversa automática, do primeiro “olá” até o encerramento ou a transferência.
+- **Bloco:** é cada passo do fluxo, como enviar uma mensagem, mostrar um menu ou fazer uma pergunta.
+- **Conexão:** é a ligação entre um bloco e o próximo, que define o caminho da conversa.
+- **Variável:** é uma informação guardada durante a conversa, como o nome do cliente ou a opção escolhida.
+- **Gatilho:** é o que faz o fluxo começar, como uma nova conversa ou uma palavra-chave.
+
+<Warning>
+  Fluxo sem saída para atendimento humano prende o cliente no robô. Sempre deixe uma opção clara para falar com uma pessoa da equipe.
+</Warning>
+
+---
+
+## 📍 Como acessar e criar um fluxo
+
+Os fluxos ficam na área de **Automação e Integrações**, no menu **ChatBot**. É lá que você cria, edita, ativa e desativa cada fluxo.
+
+![Tela de Automação e Integrações](/images/automacao-integracoes.jpg)
+
+_Tela de Automação e Integrações, onde fica o ChatBot e as demais automações._
+
+### Criar um fluxo novo
+
+1. Abra **Automação e Integrações** e clique em **ChatBot**.
+2. Na lista de fluxos, clique em **Adicionar**.
+3. Informe um **nome** claro para o fluxo, por exemplo “Recepção” ou “Qualificação de leads”.
+4. Escolha o **canal** em que o fluxo vai funcionar, quando essa opção aparecer.
+5. Clique em **Salvar** para abrir o editor de fluxos.
+6. Monte os blocos do roteiro, conecte os caminhos e salve.
+7. Ative o fluxo e faça um teste completo antes de divulgar o número.
+
+![Lista de fluxos do ChatBot](/images/chatbot-lista.jpg)
+
+_Lista de fluxos do ChatBot, com o status de cada fluxo e os botões Adicionar e Importar._
+
+### Importar um fluxo pronto
+
+- **Importar:** traz um fluxo pronto para a sua conta, que você pode ajustar com os textos e filas da sua empresa.
+- **Status ativo ou inativo:** fluxo inativo não atende ninguém; ative só depois de testar.
+- **Editar:** clique no fluxo na lista para abrir o editor e alterar blocos e mensagens.
+
+<Tip>
+  Dê nomes claros aos fluxos e mantenha um fluxo de recepção principal. Vários fluxos disputando a mesma conversa geram respostas duplicadas e confusão.
+</Tip>
+
+---
+
+## 🖥️ Editor de fluxos
+
+O **editor de fluxos** é a tela onde você monta a conversa arrastando blocos e ligando um no outro. Cada bloco é um passo, e as conexões mostram o caminho que o cliente segue conforme as respostas dele.
+
+![Editor Fluxos](/images/editor-fluxos.jpg "Editor Fluxos")
+
+_Editor de fluxos do ChatBot com os blocos conectados._
+
+### O que você faz no editor
+
+- **Adicionar bloco:** escolha o tipo de bloco na lista e coloque na área de montagem.
+- **Conectar blocos:** ligue a saída de um bloco à entrada do próximo para definir a ordem da conversa.
+- **Editar bloco:** clique no bloco para escrever a mensagem, as opções ou as regras dele.
+- **Duplicar bloco:** copie um passo parecido para não montar tudo de novo.
+- **Excluir bloco:** remova o passo e confira se nenhum caminho ficou quebrado.
+- **Salvar:** grave as alterações e teste o fluxo antes de deixar ativo para os clientes.
+
+### Cuidados ao montar o fluxo
+
+1. Comece pelo bloco de **boas-vindas**, apresentando a empresa em uma frase curta.
+2. Mostre um **menu** com poucas opções, usando as palavras que o cliente usa.
+3. Para cada opção, monte o caminho completo até a resposta ou a transferência.
+4. Feche todos os caminhos: nenhum bloco pode ficar sem saída.
+5. Teste cada opção do menu, uma por uma, como cliente.
+
+<Warning>
+  Caminho quebrado faz a conversa parar no meio e o cliente fica sem resposta. Depois de excluir ou mover blocos, confira todas as conexões.
+</Warning>
+
+---
+
+## 🧩 Blocos de conversa
+
+Os **blocos** são as peças do fluxo. Combinando blocos simples, você monta desde um menu de recepção até uma qualificação completa do cliente antes de passar para a equipe.
+
+### Blocos de mensagem e pergunta
+
+- **Mensagem:** envia um texto para o cliente, como boas-vindas, informações e orientações.
+- **Mídia:** envia imagem, documento, áudio ou vídeo dentro da conversa.
+- **Menu de opções:** mostra as opções numeradas ou em botões para o cliente escolher.
+- **Pergunta:** pede uma informação e guarda a resposta, como nome, e-mail ou o que ele procura.
+- **Aguardar resposta:** pausa o fluxo até o cliente responder, com tempo limite configurável.
+- **Atraso:** espera alguns segundos entre uma mensagem e outra, para a conversa parecer natural.
+
+### Blocos de decisão e encaminhamento
+
+- **Condição:** decide o caminho conforme a resposta ou uma informação do contato, como “se escolheu vendas, siga por aqui”.
+- **Horário de atendimento:** segue um caminho dentro do horário da equipe e outro fora dele.
+- **Transferir para fila:** encerra o robô e coloca a conversa na fila escolhida para a equipe atender.
+- **Etiqueta:** marca o contato com uma etiqueta, como “lead” ou “cliente VIP”, para organizar depois.
+- **Encerrar atendimento:** finaliza a conversa com uma mensagem de despedida.
+- **Voltar ao menu:** retorna o cliente ao menu principal sem começar tudo de novo.
+
+### Blocos avançados
+
+- **Gerenciar agendamento:** permite ao cliente marcar, consultar ou cancelar horários da Agenda conversando com o robô.
+- **Integrações:** conecta o fluxo a outros sistemas para consultar ou enviar informações durante a conversa.
+- **Inteligência artificial:** usa a recepção inteligente para entender pedidos escritos com as palavras do cliente.
+
+<Note>
+  A lista de blocos disponíveis pode variar conforme o nível de chatbot do seu plano. No chatbot básico, foque nos blocos de mensagem, menu, pergunta e transferência.
+</Note>
+
+---
+
+## 🔤 Variáveis e respostas do cliente
+
+As **variáveis** guardam informações durante a conversa e permitem personalizar as mensagens. Assim, o robô chama o cliente pelo nome e a equipe já recebe a conversa com os dados coletados.
+
+### Como usar as variáveis
+
+1. No bloco de **pergunta**, defina em qual variável a resposta será guardada, por exemplo o nome ou o interesse do cliente.
+2. Nos blocos seguintes, insira a variável na mensagem usando o botão de variáveis do editor.
+3. Use as variáveis também nas **condições**, para decidir o caminho conforme o que o cliente respondeu.
+4. Ao transferir para a fila, as informações coletadas acompanham a conversa para o atendente.
+
+### Boas práticas
+
+- **Uma pergunta por vez:** peça uma informação de cada vez para não confundir o cliente.
+- **Valide o essencial:** para telefone e e-mail, confira o formato antes de seguir.
+- **Resposta inválida:** monte um caminho para quando o cliente responde algo fora do menu, pedindo para escolher de novo.
+- **Tempo de espera:** se o cliente não responder, encerre ou transfira conforme a sua regra, sem deixar a conversa aberta para sempre.
+
+<Tip>
+  Colete só o que a equipe realmente usa. Formulário longo no robô faz o cliente desistir antes de falar com a sua empresa.
+</Tip>
+
+---
+
+## 🚀 Automação de Entrada
+
+A **Automação de Entrada** decide o que acontece quando um **novo atendimento** chega: para qual **fila** ele vai e qual **chatbot** começa a conversa. As regras olham a origem e as características do contato antes de qualquer pessoa atender.
+
+### Criar uma automação de entrada
+
+1. Abra **Automação e Integrações** e clique em **Automação de Entrada**.
+2. Clique em **Nova Automação**.
+3. Informe o **Nome da automação**, com um padrão claro, por exemplo “01 — Novos leads do Instagram”.
+4. Defina a **Prioridade**, que organiza a ordem das regras quando várias podem valer.
+5. Deixe a automação **Ativa**.
+6. Escolha as **condições** que o novo atendimento precisa atender.
+7. Escolha as **ações**: enviar para uma fila, executar um chatbot, ou os dois juntos.
+8. Confira o **resumo da regra** que a tela mostra e clique em **Salvar**.
+
+### Condições disponíveis
+
+- **Palavra-chave:** olha a primeira mensagem do cliente em um atendimento novo, como “preço” ou “orçamento”. Cadastre uma ou várias, pressionando **Enter** após cada uma.
+- **Tracking Link:** identifica quem chegou por um link específico, como o link de uma campanha.
+- **Meta Ads:** identifica quem veio de anúncio do Facebook ou Instagram, qualquer anúncio ou um anúncio específico que já gerou atendimento.
+- **Etiqueta do contato:** verifica se o contato já tem uma etiqueta, como “Cliente VIP”.
+- **Kanban:** usa a coluna em que o contato está no quadro de vendas ou atendimento.
+- **Canal:** separa por onde o cliente chegou, como WhatsApp, Instagram, Facebook ou e-mail.
+- **Novo contato:** vale só para quem fala com a empresa pela primeira vez.
+
+Você pode usar uma condição sozinha ou **combinar várias**, por exemplo: novo contato + anúncio + WhatsApp vai para a fila de novos leads e inicia o chatbot de qualificação.
+
+### Ações da automação
+
+- **Enviar para uma fila:** o atendimento cai direto na equipe certa.
+- **Executar chatbot:** o fluxo escolhido começa a conversa automaticamente.
+- **Fila e chatbot juntos:** o atendimento é direcionado e o robô já inicia a recepção.
+
+<Warning>
+  A condição de **palavra-chave** só olha a **primeira mensagem** de um atendimento novo. Ela não procura a palavra no meio de uma conversa que já existe.
+</Warning>
+
+---
+
+## ✉️ Mensagens automáticas
+
+As **mensagens automáticas** são avisos que o sistema envia sozinho em momentos definidos, sem depender do fluxo completo do chatbot. Elas servem para o cliente nunca ficar sem uma primeira resposta.
+
+### Tipos de mensagem automática
+
+- **Boas-vindas:** cumprimenta o cliente quando ele inicia uma conversa.
+- **Fora do horário:** avisa que a equipe não está atendendo e informa quando volta.
+- **Ausência:** responde quando ninguém da fila está disponível para atender.
+- **Encerramento:** despede-se do cliente ao final do atendimento.
+- **Palavra-chave:** responde a palavras combinadas, como “horário” ou “endereço”, com a informação pronta.
+
+### Configurar uma mensagem automática
+
+1. Abra **Automação e Integrações** e entre em **Mensagens Automáticas**.
+2. Escolha o **tipo** de mensagem que quer configurar.
+3. Ative a mensagem e escreva o **texto**, em linguagem simples e curta.
+4. Se a tela permitir, escolha o **canal** ou a **fila** em que ela vale.
+5. Clique em **Salvar** e faça um teste enviando uma mensagem como cliente.
+
+<Tip>
+  Mensagem automática boa é curta, diz o próximo passo e informa o horário de retorno. Evite textos longos que o cliente não lê.
+</Tip>
+
+---
+
+## 🌙 Ausências e fora do horário
+
+Quando a equipe não está atendendo, o cliente precisa saber disso na hora. A configuração de **ausência** combina os horários de atendimento das filas com a mensagem que o sistema envia fora deles.
+
+![Ausencia Fila](/images/ausencia-fila.jpg "Ausencia Fila")
+
+_Janela de novo período de ausência por fila._
+
+### Configurar horários e ausência
+
+1. Confira os **horários de atendimento** de cada fila, com dias da semana, início, fim e pausas.
+2. Ative a **mensagem de ausência** para quando o cliente chamar fora do horário.
+3. Escreva a mensagem informando o **horário de retorno** da equipe.
+4. Se houver feriado ou pausa especial, ajuste o horário do dia ou use a mensagem de ausência temporária, quando disponível.
+5. Salve e teste fora do horário, ou peça para alguém da equipe testar.
+
+### O que acontece com o atendimento
+
+- **Dentro do horário:** o chatbot e as filas funcionam normalmente.
+- **Fora do horário:** o cliente recebe a mensagem de ausência e a conversa fica registrada para a equipe responder na volta.
+- **Feriados:** trate como fora do horário, atualizando a mensagem se necessário.
+
+<Warning>
+  Horário de fila desatualizado é a causa mais comum de mensagem de ausência enviada no meio do expediente. Revise os horários sempre que a escala da equipe mudar.
+</Warning>
+
+---
+
+## 🧪 Testar antes de ativar
+
+Nenhum fluxo deve ir para o cliente sem teste. Testar é rápido e evita menu quebrado, mensagem errada e conversa presa no robô.
+
+<Note>
+  📸 [INSERIR PRINT: simulador de teste do fluxo do ChatBot]
+</Note>
+
+### Roteiro de teste
+
+1. Use o **simulador** do editor, quando disponível, ou envie uma mensagem de um número de teste.
+2. Percorra **cada opção do menu**, uma por uma, até o fim do caminho.
+3. Responda **fora do menu** para conferir a mensagem de resposta inválida.
+4. Teste a opção de **falar com atendente** e confirme que a conversa cai na fila certa.
+5. Teste **fora do horário** para conferir a mensagem de ausência.
+6. Corrija o que falhar, salve e teste de novo antes de ativar para os clientes.
+
+<Info>
+  Depois de ativar, acompanhe as primeiras conversas reais na tela de atendimento. É nelas que aparecem as dúvidas que o roteiro não previu.
+</Info>
+
+---
+
+## ❓ Perguntas Frequentes
+
+**O chatbot está incluído no meu plano?** Sim, o chatbot está incluído em todos os planos da ZappAssist. No plano Base Personalizável ele é básico, voltado a menus simples de recepção e encaminhamento; nos demais planos, os recursos são mais avançados.
+
+**Por que o fluxo não começou para o cliente?** Confira se o fluxo está ativo, se o canal está conectado e se a Automação de Entrada ou o gatilho estão apontando para esse fluxo. Fluxo inativo não atende ninguém.
+
+**Como o cliente fala com uma pessoa da equipe?** Pela opção de atendimento humano do menu ou pelo bloco de transferir para fila. Ao transferir, o robô para e a conversa entra na fila escolhida com tudo o que já foi coletado.
+
+---
+
+## 💬 Suporte Oficial ZappAssist
+
+Ficou com alguma dúvida na configuração do Chatbot e das Automações? Fale com a nossa equipe pelos canais oficiais:
+
+- **WhatsApp:** (35) 99121-7758
+- **E-mail:** [suporte@zappassist.com.br](mailto:suporte@zappassist.com.br)
+- **Site:** [www.zappassist.com.br](http://www.zappassist.com.br)
+- **Horário de atendimento:** segunda a sábado, das 09h às 20h (horário de Brasília)
+- **Tempo de resposta:** em até 2 horas úteis

@@ -1,0 +1,188 @@
+---
+title: "Solução de Problemas"
+description: "Verificações rápidas para os problemas mais comuns do dia a dia, antes de chamar o suporte."
+---
+
+Nem todo problema precisa de chamado: muitas situações se resolvem com **verificações simples** de **canal conectado**, **fila**, **permissões** e **configurações**. Esta página reúne os problemas mais comuns que você mesmo pode resolver, na ordem certa de conferência.
+
+---
+
+## 🔎 Antes de chamar o suporte
+
+Faça esta conferência rápida primeiro. Ela resolve a maioria dos casos e, se não resolver, já deixa tudo pronto para o suporte entender o problema.
+
+1. **Atualize a página:** recarregue o painel e tente de novo.
+2. **Confira o canal:** em **Cadastros > Canais**, veja se o canal está conectado.
+3. **Confira a fila:** o atendimento está na fila certa e há atendente nela?
+4. **Confira o usuário:** a pessoa está cadastrada, ativa e com perfil, filas e canais liberados?
+5. **Teste como cliente:** envie uma mensagem de teste de outro número ou conta.
+6. **Anote o que tentou:** canal, horário do problema e print da tela ajudam o suporte.
+
+<Info>
+  Anote o horário em que o problema aconteceu e o que você já tentou. Com isso, o suporte encontra a causa muito mais rápido.
+</Info>
+
+---
+
+## 📱 WhatsApp desconecta ou mensagens não chegam
+
+Atrasos, falhas de sincronização e perda ocasional de mensagens podem acontecer em integrações de WhatsApp, tanto na conexão por QR Code quanto na oficial. Nenhum provedor garante 100% de entrega em todas as situações, mas boas práticas reduzem muito os problemas.
+
+### Mantenha o celular sempre conectado
+
+Na conexão por QR Code, o celular é parte da ligação. Cuide dele como parte do sistema.
+
+- **Aparelho ligado:** deixe o celular ligado o tempo todo.
+- **Internet estável:** mantenha o aparelho com conexão estável.
+- **Sem reiniciar toda hora:** evite desligar ou reiniciar o dispositivo com frequência.
+- **Bateria:** mantenha bateria suficiente para não entrar em economia extrema.
+
+### Evite múltiplas conexões
+
+- **Um número, um sistema:** não conecte o mesmo número em vários sistemas ao mesmo tempo.
+- **WhatsApp Web:** evite sessões extras abertas sem necessidade.
+- **QR Code repetido:** não leia o QR Code em vários lugares ao mesmo tempo.
+
+### Reconectar a sessão
+
+Se houver perda de mensagens ou sincronização estranha, reconectar força uma nova sincronização e costuma resolver.
+
+1. Abra **Cadastros > Canais** e localize o canal do WhatsApp.
+2. **Desconecte** o canal.
+3. Gere um **novo QR Code**.
+4. Leia o código com o celular da empresa.
+5. Confira se o canal ficou conectado e faça um teste de mensagem.
+
+![Canais Vazia](/images/canais-vazia.jpg "Canais Vazia")
+
+_Tela de Canais do painel._
+
+<Warning>
+  Primeiras mensagens de um contato, mensagens em grupos e trocas frequentes de conexão do aparelho são os cenários mais sensíveis a falhas de sincronização. Se o problema se repetir, chame o suporte com exemplos e horários.
+</Warning>
+
+---
+
+## 📩 Mensagens não chegam para a equipe
+
+Quando o cliente chama e nada aparece no painel, confira nesta ordem: canal, fila e permissões.
+
+1. **Canal conectado:** em **Cadastros > Canais**, o canal está conectado e ativo?
+2. **Fila do canal:** o canal está direcionando para uma fila? Sem fila configurada, os atendimentos podem não chegar para a equipe.
+3. **Atendente na fila:** há usuário ativo e online nessa fila?
+4. **Permissões do usuário:** a fila e o canal estão liberados no cadastro da pessoa?
+5. **Horário da fila:** a mensagem chegou fora do horário e caiu na mensagem de ausência?
+6. **Teste real:** envie uma mensagem de outro número e acompanhe onde ela cai.
+
+<Tip>
+  Se a mensagem chega para um atendente e não para outro, o problema quase sempre é permissão de fila ou canal no cadastro de quem não enxerga.
+</Tip>
+
+---
+
+## 🔐 Não consigo entrar ou não enxergo uma tela
+
+Problemas de acesso costumam ser senha, usuário desativado ou permissão. Confira sem apagar nada.
+
+1. **E-mail e senha:** confira se o e-mail é o mesmo do cadastro e se a senha foi digitada sem espaços.
+2. **Recuperação de senha:** use a opção de esqueci a senha na tela de login, quando disponível.
+3. **Usuário ativo:** peça para quem administra conferir em **Cadastros > Usuários** se o seu usuário está ativo.
+4. **Perfil de acesso:** algumas telas só aparecem para Administrador ou Supervisor.
+5. **Filas e canais:** se a tela abre, mas a conversa não aparece, confira as filas e canais liberados no seu cadastro.
+6. **Sair e entrar:** depois de qualquer ajuste de permissão, saia da conta e entre de novo.
+
+<Warning>
+  Não crie outro usuário para a mesma pessoa para “resolver” o acesso. Isso duplica histórico e permissões; ajuste o cadastro existente.
+</Warning>
+
+---
+
+## 🤖 Chatbot ou automação não responde
+
+Quando o robô não responde, geralmente é fluxo inativo, gatilho apontando para outro lugar ou fila sem configuração.
+
+1. **Fluxo ativo:** em **Automação e Integrações > ChatBot**, o fluxo está ativo?
+2. **Canal certo:** o fluxo está ligado ao canal em que o cliente chamou?
+3. **Automação de Entrada:** a regra está ativa e apontando para o fluxo e a fila certos?
+4. **Palavra-chave:** se o gatilho é palavra-chave, ela só vale na primeira mensagem de um atendimento novo.
+5. **Caminhos do fluxo:** nenhum bloco ficou sem saída depois da última edição?
+6. **Horário da fila:** fora do horário, a mensagem de ausência pode estar respondendo no lugar do fluxo.
+7. **Teste completo:** chame como cliente e percorra cada opção do menu.
+
+<Tip>
+  Depois de editar um fluxo, teste sempre a opção de falar com atendente. É o caminho que mais quebra sem ninguém perceber.
+</Tip>
+
+---
+
+## 🔔 Webhook não chega ou integração parou
+
+Se o n8n, o Make ou outro sistema parou de receber avisos, confira a integração antes de mexer no fluxo de destino.
+
+1. **Plano:** webhooks estão incluídos no Profissional e no Avançado.
+2. **Integração ativa:** no canal, o interruptor está ligado? Na fila, a integração está vinculada e o atendimento está nessa fila?
+3. **URL responde:** use o botão **Testar integração** e confira o status da resposta.
+4. **Eventos marcados:** sem evento marcado, nada é enviado.
+5. **Filtros de status:** “em andamento” e “pendentes” ligados? Com os dois desligados, nenhuma mensagem gera webhook.
+6. **Grupos:** mensagens de grupos só chegam com **Incluir mensagens de grupos** ativado.
+7. **Token:** se o destino exige autenticação, confira o token informado, sem expor o valor real.
+
+<Info>
+  O teste confirma que a URL aceita requisições. A prova final é um evento real, como uma mensagem de teste, chegando ao destino.
+</Info>
+
+---
+
+## 🐢 Sistema lento ou página não abre
+
+Lentidão pode vir da sua conexão, do navegador ou de uma falha momentânea. Faça estas conferências simples.
+
+1. **Internet:** teste abrir outro site; se estiver lento também, o problema é a conexão local.
+2. **Atualize a página:** recarregue o painel e tente de novo.
+3. **Outro navegador ou aba anônima:** ajuda a descobrir se é extensão ou cache do navegador.
+4. **Feche abas pesadas:** muitas abas e programas abertos deixam o computador lento.
+5. **Só você ou todos:** se a equipe toda está com o mesmo problema, anote o horário e chame o suporte.
+6. **Não repita cliques:** em tela lenta, clicar várias vezes pode duplicar ações, como enviar a mesma mensagem.
+
+<Warning>
+  Se o sistema não abre para ninguém da equipe, não tente “consertar” excluindo canais ou usuários. Anote horário e tela e chame o suporte.
+</Warning>
+
+---
+
+## 📞 Quando chamar o suporte
+
+Se as verificações não resolverem, chame o suporte com as informações certas. Isso evita idas e vindas e acelera a solução.
+
+- **O que aconteceu:** descreva o problema em uma frase, como “mensagens do WhatsApp não chegam desde as 10h”.
+- **Canal e fila:** informe o canal, a fila e o usuário afetados.
+- **Horário:** diga quando começou e se ainda está acontecendo.
+- **Exemplo:** informe um atendimento ou contato de exemplo, sem senhas nem tokens.
+- **O que já tentou:** liste as verificações feitas nesta página.
+- **Print da tela:** anexe a imagem do erro, borrando dados pessoais e tokens.
+
+<Info>
+  Nunca envie senha ou token para o suporte. A equipe nunca precisa da sua senha para investigar um problema.
+</Info>
+
+---
+
+## ❓ Perguntas Frequentes
+
+**O WhatsApp desconectou. O que faço primeiro?** Confira se o celular está ligado e com internet estável, evite outras sessões do mesmo número e, se continuar, desconecte o canal em Cadastros > Canais, gere um novo QR Code e reconecte.
+
+**A mensagem chegou para um atendente, mas não para outro. Por quê?** Quase sempre é permissão: confira se a fila e o canal da conversa estão liberados no cadastro de quem não enxerga e peça para a pessoa sair e entrar de novo.
+
+**O chatbot parou de responder. Onde conferir?** Confira se o fluxo está ativo, se a Automação de Entrada aponta para o fluxo e a fila certos e se nenhum bloco ficou sem saída depois da última edição.
+
+---
+
+## 💬 Suporte Oficial ZappAssist
+
+Não resolveu com as verificações desta página? Fale com a nossa equipe pelos canais oficiais:
+
+- **WhatsApp:** (35) 99121-7758
+- **E-mail:** [suporte@zappassist.com.br](mailto:suporte@zappassist.com.br)
+- **Site:** [www.zappassist.com.br](http://www.zappassist.com.br)
+- **Horário de atendimento:** segunda a sábado, das 09h às 20h (horário de Brasília)
+- **Tempo de resposta:** em até 2 horas úteis

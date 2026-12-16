@@ -1,0 +1,293 @@
+---
+title: "API e Webhooks"
+description: "Conecte a ZappAssist a outros sistemas com a API e receba avisos automáticos com webhooks, inclusive no n8n e no Make."
+---
+
+A **API** e os **webhooks** conectam a ZappAssist aos outros sistemas que a sua empresa usa. Com a **API**, outro sistema pede ações para a ZappAssist, como enviar uma mensagem; com os **webhooks**, a ZappAssist avisa o outro sistema na hora em que algo acontece, como uma mensagem nova ou um atendimento encerrado.
+
+---
+
+## 💰 Planos e disponibilidade
+
+Os **webhooks** estão incluídos nos planos **Profissional** e **Avançado** da ZappAssist.
+
+- **Profissional e Avançado:** webhooks incluídos.
+- **Base Personalizável e Essencial:** webhooks **não** incluídos.
+- **API:** acessada em **Automação e Integrações > API**, com token de acesso da sua conta.
+- **Webhooks:** configurados em **Automação e Integrações > Webhooks/N8N**.
+
+<Info>
+  Se a tela de webhooks estiver bloqueada, confira primeiro o seu plano. Nos planos Base Personalizável e Essencial, os webhooks não estão incluídos.
+</Info>
+
+---
+
+## 🧭 API ou webhook: qual usar
+
+API e webhook trabalham juntos, mas em direções opostas. Entender a diferença evita configurar a ferramenta errada.
+
+- **API:** o outro sistema **pede** algo para a ZappAssist, como enviar mensagem, criar contato ou consultar um atendimento.
+- **Webhook:** a ZappAssist **avisa** o outro sistema quando algo acontece, como mensagem recebida ou atendimento fechado.
+- **Token:** é a chave secreta que prova que o pedido veio da sua conta. Trate como senha.
+- **Evento:** é o acontecimento que dispara o webhook, como “mensagem recebida”.
+- **URL do webhook:** é o endereço do outro sistema que vai receber os avisos.
+- **n8n e Make:** são ferramentas de automação que recebem os webhooks e executam ações em outros sistemas, sem programar.
+
+### Exemplos de uso
+
+- **Avisar o CRM:** quando um atendimento novo abre, o webhook avisa o CRM para registrar o cliente.
+- **Responder automaticamente:** o webhook recebe a mensagem, o n8n ou o Make processa e usa a API para responder.
+- **Atualizar planilha:** cada atendimento fechado vira uma linha em uma planilha de controle.
+- **Disparar pelo seu sistema:** o seu sistema usa a API para enviar uma mensagem de confirmação ao cliente.
+
+<Warning>
+  Nunca compartilhe o token da API nem cole o token real em prints, e-mails ou mensagens. Quem tem o token pode usar a API da sua conta.
+</Warning>
+
+---
+
+## 🔑 API: acesso e token
+
+Em **Automação e Integrações > API** ficam os acessos da API da sua conta, com os botões **Adicionar**, **Postman** e **Testar API**. É nessa tela que você cria e gerencia os tokens.
+
+![Tela da API em Automação e Integrações](/images/api-tela.jpg)
+
+_Tela da API, em Automação e Integrações, com os acessos e os botões Adicionar, Postman e Testar API._
+
+### Criar um token de acesso
+
+1. Abra **Automação e Integrações** e clique em **API**.
+2. Clique em **Adicionar**.
+3. Informe um **nome** que identifique onde o token será usado, por exemplo “n8n” ou “CRM”.
+4. Escolha as **permissões** ou o canal ligado ao token, quando a tela pedir.
+5. Clique em **Salvar** e copie o token gerado, guardando em local seguro.
+6. Use o token no outro sistema, no cabeçalho de autorização indicado na tela.
+
+![Token Api](/images/token-api.jpg "Token Api")
+
+_Janela de criação de configuração da API._
+
+Exemplo de como o token é enviado, com valor fictício:
+
+```text
+Authorization: Bearer SEU_TOKEN_AQUI
+```
+
+### Testar a API
+
+1. Na tela da API, clique em **Testar API** para conferir se o acesso responde.
+2. Use o botão **Postman** para abrir a coleção de testes, quando disponível, e experimentar as chamadas sem afetar clientes reais.
+3. Confira a resposta: sucesso indica token válido; erro de autorização indica token errado ou sem permissão.
+
+<Tip>
+  Crie um token para cada sistema integrado. Se um vazar, você revoga só aquele acesso sem parar as outras integrações.
+</Tip>
+
+---
+
+## 🔔 Webhooks: onde configurar
+
+Os webhooks ficam em **Automação e Integrações > Webhooks/N8N**, em um único lugar com várias abas. As duas principais são por **canal** e por **fila**.
+
+- **Integrações por Canal:** o webhook vale para **todos os atendimentos de um canal**, como um número de WhatsApp. Também pode enviar alterações em grupos.
+- **Integrações por Fila:** o webhook vale **somente para os atendimentos de uma fila**, ideal para fluxos no n8n por setor.
+- **Webhook da Agenda:** eventos de agendamento.
+- **Webhook do Kanban e do Kanban Pro:** eventos dos cards dos quadros.
+- **Comentários do Instagram:** evento de comentário novo no Instagram.
+
+<Info>
+  Use por canal quando a integração deve enxergar tudo daquele número. Use por fila quando só um setor, como vendas ou suporte, deve disparar a automação.
+</Info>
+
+![Webhooks Tela](/images/webhooks-tela.jpg "Webhooks Tela")
+
+_Tela de Webhooks e integrações._
+
+---
+
+## 🧩 Webhook por fila (n8n)
+
+Na aba **Integrações por Fila**, você cria a integração e vincula a uma fila. Quando um atendimento é transferido para essa fila, a integração começa a acompanhar a conversa e avisa o destino a cada evento marcado.
+
+### Criar e vincular à fila
+
+1. Abra **Automação e Integrações > Webhooks/N8N** e entre na aba **Integrações por Fila**.
+2. Clique em **Nova Integração N8N**.
+3. Informe o **Nome da integração**, que serve para você identificar depois.
+4. Informe a **URL do Webhook/N8N**, o endereço que vai receber os avisos.
+5. Marque os **Eventos** que deseja receber.
+6. Se o destino exigir, abra **Mostrar configurações avançadas** e informe o **Bearer Token / API Key**.
+7. Clique em **Testar integração** para confirmar que a URL responde.
+8. Clique em **Salvar**.
+9. Na lista, clique no botão de **vincular à fila** e siga o assistente: ele procura uma fila já vinculada ou cria uma nova com o mesmo nome da integração, deixando a integração ativa.
+
+Você também pode vincular a uma fila existente em **Cadastros > Filas**, editando a fila e selecionando a integração. A opção **Inicia Integração ao transferir** faz o disparo acontecer imediatamente na transferência, usando a última mensagem recebida.
+
+### Ações na lista de integrações
+
+- **Vincular à fila:** abre o assistente que cria ou vincula a fila e ativa a integração.
+- **Editar:** altera nome, URL, eventos e token.
+- **Duplicar:** cria uma cópia da integração para ajustar sem mexer na original.
+- **Excluir:** remove a integração, com confirmação.
+
+<Tip>
+  Dê à integração o nome do fluxo que ela alimenta, como “n8n — Qualificação de leads”. Daqui a meses, você vai agradecer.
+</Tip>
+
+---
+
+## 📡 Webhook por canal
+
+Na aba **Integrações por Canal**, o webhook vale para todos os atendimentos daquele canal. É a opção para integrações que precisam enxergar o número inteiro.
+
+### Configurar no canal
+
+1. Abra **Automação e Integrações > Webhooks/N8N** e entre na aba **Integrações por Canal**.
+2. Na lista de canais, clique em **Configurar** no canal desejado.
+3. Ative o interruptor **Integração Ativada**.
+4. Informe a **URL do Webhook/N8N** que vai receber os eventos.
+5. Marque os **Eventos** desejados; para mudanças nos grupos, marque **Alterações em grupos**.
+6. Se o destino exigir, abra **Mostrar configurações avançadas** e informe o **Bearer Token / API Key**.
+7. Clique em **Testar integração** e depois em **Salvar**.
+
+O status do canal muda para **Ativo** assim que a integração está ligada. Se **nenhum evento** estiver marcado, nenhuma requisição será enviada.
+
+<Warning>
+  Webhook por canal enxerga todas as conversas daquele número. Confira se o destino pode receber esse volume e esses dados antes de ativar.
+</Warning>
+
+---
+
+## 🎯 Eventos disponíveis
+
+Os **eventos** são os acontecimentos que disparam o aviso. Marque só os que a sua automação realmente usa, para não receber envio desnecessário.
+
+### Eventos de mensagem
+
+- **Mensagem recebida:** quando o cliente envia uma mensagem.
+- **Mensagem enviada:** quando o atendente ou o robô envia uma mensagem.
+
+### Eventos de atendimento (aba Canal)
+
+- **Novo ticket:** quando um atendimento é aberto.
+- **Ticket transferido:** quando o atendimento muda de fila ou de atendente.
+- **Ticket fechado:** quando o atendimento é encerrado.
+
+### Eventos de grupo e filtros
+
+- **Alterações em grupos:** quando alguém entra, sai ou vira administrador, e quando nome, descrição ou regras do grupo mudam.
+- **Mensagens de atendimentos em andamento:** filtro que envia as mensagens de atendimentos com status Aberto.
+- **Mensagens de atendimentos pendentes:** filtro que envia as mensagens de atendimentos com status Pendente.
+- **Incluir mensagens de grupos:** filtro que decide se mensagens vindas de grupos são enviadas.
+- **Enviar mídia em base64:** inclui o arquivo da mídia no envio, deixando a requisição mais pesada.
+
+<Warning>
+  Se os eventos de mensagem estiverem marcados, mas os dois filtros de status estiverem desligados, nenhuma mensagem será enviada. Deixe pelo menos um status ligado.
+</Warning>
+
+---
+
+## 🧠 Integrar com n8n e Make
+
+O **n8n** e o **Make** são ferramentas de automação visual: elas recebem o webhook da ZappAssist e executam ações em outros sistemas, como planilhas, CRM e e-mail, sem você precisar programar.
+
+### Ligar o n8n ou o Make
+
+1. No **n8n** ou no **Make**, crie um fluxo novo e adicione o gatilho de **webhook**.
+2. Copie a **URL do webhook** que a ferramenta gerar.
+3. Na ZappAssist, abra **Automação e Integrações > Webhooks/N8N**.
+4. Crie a integração **por fila** ou configure **por canal**, colando a URL copiada.
+5. Marque os **eventos** que o fluxo precisa receber.
+6. Se o fluxo exigir autenticação, informe o **token** nas configurações avançadas. O token é enviado no cabeçalho **X-N8N-API-KEY**.
+7. Clique em **Testar integração** e confira se o fluxo recebeu o teste.
+8. Salve, ative o fluxo na ferramenta e gere um evento real para validar.
+
+Exemplo de cabeçalho enviado, com valor fictício:
+
+```text
+X-N8N-API-KEY: SEU_TOKEN_AQUI
+```
+
+### Responder usando a API
+
+- **Receber:** o webhook entrega a mensagem e os dados do atendimento ao fluxo.
+- **Processar:** o fluxo decide o que fazer, como consultar um sistema ou montar uma resposta.
+- **Responder:** o fluxo usa a **API** da ZappAssist, com o token de acesso, para enviar a resposta ao cliente.
+
+<Note>
+  📸 [INSERIR PRINT: fluxo no n8n recebendo o webhook da ZappAssist, com token borrado]
+</Note>
+
+<Tip>
+  Comece com um fluxo simples, como registrar atendimentos fechados em uma planilha. Depois que estiver estável, avance para respostas automáticas.
+</Tip>
+
+---
+
+## 🧪 Testar e resolver problemas
+
+Toda integração deve ser testada antes de valer para clientes reais. O botão **Testar integração** envia uma requisição de teste real para a URL informada e mostra o resultado.
+
+### Testar do jeito certo
+
+1. Clique em **Testar integração** e confira o **status** da resposta: sucesso indica que a URL aceita requisições.
+2. Gere um **evento real**: envie ou receba uma mensagem no canal ou na fila configurada.
+3. Confira no destino se o evento chegou, por exemplo nas execuções do fluxo no n8n ou no Make.
+4. Só então deixe a integração ativa para o atendimento de verdade.
+
+### Se nada chegar no destino
+
+1. **Integração ativa:** no canal, o interruptor **Integração Ativada** está ligado? Na fila, a integração está **vinculada à fila** e o atendimento está nessa fila?
+2. **URL correta:** a URL está certa, com https, e acessível de fora? Use o **Testar integração**.
+3. **Eventos marcados:** sem evento de mensagem, de atendimento ou de grupo marcado, nada é enviado.
+4. **Filtros de status:** “em andamento” e “pendentes” estão ligados? Se os dois estiverem desligados, nenhuma mensagem gera webhook.
+5. **Mensagem de grupo:** para mensagens de grupos chegarem, **Incluir mensagens de grupos** precisa estar ativado.
+6. **Token:** se o destino exige autenticação, confira o token informado.
+
+### Retentativas de envio
+
+- **Primeiro envio:** acontece poucos segundos após o evento.
+- **Se a URL falhar:** o sistema tenta de novo algumas vezes, com intervalo entre as tentativas.
+- **Se continuar falhando:** o envio fica registrado como falha; corrija a URL ou o destino e teste novamente.
+
+<Info>
+  O teste confirma que a URL aceita requisições, mas não prova que os eventos estão certos. A prova final é sempre um evento real chegando ao destino.
+</Info>
+
+---
+
+## 🛡️ Segurança dos tokens
+
+Token é senha de sistema: quem tem o token pode usar a API e validar webhooks em nome da sua conta. Cuide dele como cuida da senha do banco.
+
+1. **Um token por integração:** assim você revoga só o acesso que vazou ou foi desligado.
+2. **Nunca exponha:** não cole token real em print, e-mail, mensagem ou documento compartilhado.
+3. **Guarde em local seguro:** use o cofre de senhas da empresa ou as variáveis secretas da ferramenta de automação.
+4. **Revogue ao trocar de fornecedor:** quando uma integração acabar, apague ou desative o token dela.
+5. **Desconfie de vazamento:** gere um token novo, atualize a integração e revogue o antigo.
+
+<Warning>
+  Se um token real aparecer em algum print ou conversa, considere vazado: revogue e gere outro imediatamente.
+</Warning>
+
+---
+
+## ❓ Perguntas Frequentes
+
+**Os webhooks estão incluídos no meu plano?** Os webhooks estão incluídos nos planos Profissional e Avançado. Nos planos Base Personalizável e Essencial, eles não estão incluídos.
+
+**Qual a diferença entre API e webhook?** Na API, o outro sistema pede ações para a ZappAssist, como enviar uma mensagem. No webhook, a ZappAssist avisa o outro sistema quando algo acontece, como uma mensagem nova ou um atendimento fechado.
+
+**Configurei o webhook, mas nada chega. O que conferir?** Confira se a integração está ativa e vinculada ao canal ou à fila, se a URL responde no botão Testar integração, se há eventos marcados e se os filtros de status “em andamento” e “pendentes” estão ligados.
+
+---
+
+## 💬 Suporte Oficial ZappAssist
+
+Ficou com alguma dúvida na configuração da API e dos Webhooks? Fale com a nossa equipe pelos canais oficiais:
+
+- **WhatsApp:** (35) 99121-7758
+- **E-mail:** [suporte@zappassist.com.br](mailto:suporte@zappassist.com.br)
+- **Site:** [www.zappassist.com.br](http://www.zappassist.com.br)
+- **Horário de atendimento:** segunda a sábado, das 09h às 20h (horário de Brasília)
+- **Tempo de resposta:** em até 2 horas úteis
