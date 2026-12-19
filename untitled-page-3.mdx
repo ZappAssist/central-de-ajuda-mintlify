@@ -1,0 +1,91 @@
+---
+title: "Recepção Inteligente"
+description: "Receba, identifique e direcione cada cliente para a fila ou atendente certo, sem deixar ninguém esperando sem resposta."
+---
+
+A Recepção Inteligente é a porta de entrada do atendimento: ela recebe o cliente, entende o que ele precisa e direciona a conversa para o lugar certo. Isso reduz espera, evita transferências desnecessárias e dá uma primeira resposta rápida.
+
+---
+
+## 👋 O que a recepção faz
+
+- **Primeira resposta imediata:** o cliente recebe uma saudação assim que chama, mesmo fora do horário da equipe.
+- **Identificação do assunto:** perguntas simples ajudam a entender se é venda, suporte, financeiro ou outro tema.
+- **Direcionamento automático:** a conversa vai para a fila ou atendente responsável por aquele assunto.
+- **Coleta de informações:** dados básicos, como nome e motivo do contato, podem ser pedidos antes do atendimento humano.
+
+<Note>
+  A liberação do recurso depende do plano contratado. Se a Recepção Inteligente não aparecer na sua conta, fale com o suporte oficial para confirmar a disponibilidade.
+</Note>
+
+---
+
+## ⚙️ Como configurar a recepção
+
+1. Acesse **Automação e Integrações → IA e Integrações**.
+2. No primeiro cadastro, siga o assistente **Nova integração Smart Reception**, em 8 passos: **Nome**, **Modelo**, **IA**, **Personalidade**, **Qualificação de Leads**, **Ações Automáticas**, **Fonte de Informações** e **Revisão**. Confira tudo na revisão e crie a integração.
+3. No assistente **Vamos ativar sua integração**, confirme a fila de atendimento (criada automaticamente), os canais conectados e a ativação.
+4. Para ajustar depois, clique em **Editar** na integração e use as abas **Geral**, **Personalidade**, **Comportamento**, **Automação**, **Conhecimento**, **Produtos**, **Voz**, **Followup** e **Avançado**.
+
+Na aba **Conhecimento**, alimente a base que a recepção usa para responder:
+
+1. Abra a **Base de Conhecimento**.
+2. Para texto, clique em **Nova nota**, informe o **Título**, cole o **Conteúdo**, marque **Ativo** e clique em **Salvar nota**.
+3. Para arquivo, clique em **Enviar arquivo**, escolha um PDF, TXT ou Markdown de até 10 MB e confirme o envio.
+4. Para site, clique em **Adicionar URL**, informe a **URL**, escolha a **Frequência de sincronização** (**Manual**, **Diária**, **Semanal** ou **Mensal**) e clique em **Adicionar**.
+
+Na aba **Personalidade**, ajuste o nome e o estilo de resposta da recepção. Na aba **Comportamento**, ajuste o tempo de espera antes de responder e quantas mensagens anteriores ela considera. Salve e faça um teste antes de deixar a recepção atendendo de verdade.
+
+<Warning>
+  Não ative a recepção antes de revisar os textos e os destinos de cada assunto. Um direcionamento errado manda o cliente para a fila errada.
+</Warning>
+
+---
+
+## 🎯 Como funciona o direcionamento
+
+1. Na integração, clique em **Editar** e abra a aba **Automação**.
+2. No card **Transferência**, cadastre as **palavras-chave por fila**: são os termos que, quando o cliente usa, fazem a conversa ir para aquela fila.
+3. Ligue **Transferir apenas para filas com usuários online** se a conversa só puder ir para filas com alguém disponível. Nesse caso, confira também **Verificar usuários online nesta fila** e escolha uma **Fila de fallback**, que recebe a conversa quando a fila principal não tem ninguém online.
+4. Para respeitar o horário da equipe, ligue **Bloquear transferência fora do horário** e escreva a **Mensagem fora do horário** que o cliente recebe nesse caso.
+5. Se quiser, personalize as mensagens de transferência: uma mensagem global ou uma mensagem diferente para cada fila.
+6. Salve e faça um teste com uma palavra-chave de cada fila antes de deixar a recepção atendendo de verdade.
+
+- **Por assunto:** cada tema escolhido pelo cliente leva a uma fila específica.
+- **Por horário:** fora do expediente, a recepção informa o horário de atendimento e registra a mensagem.
+
+<Tip>
+  Use perguntas curtas e poucas opções. O cliente responde mais rápido quando não precisa ler um texto longo.
+</Tip>
+
+---
+
+## ✅ Boas práticas
+
+- **Saudação clara:** apresente a empresa e diga como o cliente pode pedir ajuda.
+- **Teste antes de ativar:** simule o atendimento como cliente e confira cada caminho.
+- **Revisão periódica:** atualize textos e destinos sempre que a equipe ou os horários mudarem.
+
+<Info>
+  A recepção prepara o atendimento, mas quem resolve o caso é a equipe. Garanta que as filas de destino tenham atendentes nos horários divulgados.
+</Info>
+
+---
+
+## ❓ Perguntas Frequentes
+
+**A recepção atende fora do horário comercial?** Ela pode receber a mensagem, informar o horário de atendimento e registrar o contato para a equipe responder depois.
+
+**Como mudo as perguntas da recepção?** Na integração, clique em **Editar** e ajuste os textos nas abas **Personalidade** e **Comportamento** e as informações na aba **Conhecimento**. Salve e faça um teste antes de deixar a recepção atendendo de verdade.
+
+**O recurso está liberado no meu plano?** A liberação depende do plano contratado. Confirme com o suporte antes de configurar.
+
+---
+
+## 💬 Suporte Oficial ZappAssist
+
+- **WhatsApp:** (35) 99121-7758
+- **E-mail:** [suporte@zappassist.com.br](mailto:suporte@zappassist.com.br)
+- **Site:** [www.zappassist.com.br](http://www.zappassist.com.br)
+- **Horário:** segunda a sábado, das 09h às 20h (horário de Brasília)
+- **Tempo de resposta:** até 2 horas úteis
